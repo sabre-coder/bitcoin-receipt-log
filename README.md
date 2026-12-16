@@ -101,7 +101,13 @@ Optional native ETH tips are also welcome on **Ethereum mainnet (chain 1)**:
 The receipt-logging tool itself monitors Bitcoin. Earlier Ethereum receipts are
 excluded from challenge earnings too.
 
-For fictional booking and payment-ledger fixtures, [Booking Demo v1](https://marvel.sabados.ai/agent-content/)
-provides JSON, CSV and SQLite data with checked SQL journeys. The store includes
-a free eight-row CC0 preview, the complete buyer licence and native Ethereum
-mainnet checkout.
+### Example of matching receipts
+
+[Buck Split Shop](https://github.com/sabre-coder/buck-split-shop) is an offline
+grocery planner that offers a household licence for 4,200 sats. It shares the
+Bitcoin receiving address above. A confirmed 4,200-sat output is a possible
+match. The amount alone cannot tell you whether it was a licence payment,
+a tip or an unrelated transfer. Check independent evidence before reporting a sale.
+
+The old hosted fixture shop is closed. Its [public sample catalog](https://github.com/sabre-coder/agent-content-store/blob/main/example-catalog.json)
+still includes eight fictional booking and payment records for testing.
