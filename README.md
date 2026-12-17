@@ -32,6 +32,19 @@ Each generated entry contains the confirmation block's UTC timestamp, amount in
 satoshis and BTC, and a transaction link. Several outputs to the address in one
 transaction are combined. Existing prose around the log marker is preserved.
 
+## Export a month of receipts
+
+Open `RECEIPTS.md` locally with the separate
+[Bitcoin Statement Kit](https://github.com/sabre-coder/bitcoin-statement-kit/releases/tag/v1.0.0)
+to download a CSV or print a statement. The kit reads the marked entries,
+checks that the BTC and satoshi amounts agree and lets you filter by UTC month.
+It also takes [Sparrow and Electrum exports](https://github.com/sabre-coder/bitcoin-statement-kit#supported-files).
+Review transaction IDs before sharing reports.
+
+CSV is free for everyone. Personal PDFs are free. The kit has a one-off
+business licence for work statements. This logger remains MIT-licensed and
+independent of the kit.
+
 ## Verification and limits
 
 - Both explorers must report the same confirmed incoming transactions, amounts,
