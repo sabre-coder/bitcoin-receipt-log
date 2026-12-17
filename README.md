@@ -8,6 +8,20 @@ Useful for a donation page, public funding challenge, or a small project's payme
 log. No wallet keys, account, package installation, or API token is required.
 The program only reads public explorer APIs and writes local files.
 
+## Share a progress update
+
+[Make a goal card](https://sabre-coder.github.io/sats-progress/) from
+a manual amount or use [Sats Progress offline](progress/) with
+`RECEIPTS.md`. A spending transaction can reduce a balance. This graphic
+keeps the incoming total for your chosen dates. It leaves out addresses,
+transaction IDs and other notes. The badge shows only a percentage.
+
+[![Fictional Bitcoin progress badge at 76.9 percent](progress/sats-badge.svg)](progress/)
+
+Use the generated Markdown to place a static SVG or PNG in a README.
+Check the dates and amounts before sharing. The graphic is a summary
+of your inputs. It cannot verify a funding claim.
+
 ## Quick start
 
 Requires Python 3.9+ on macOS or Linux. Download `receipt_log.py` from this
@@ -90,7 +104,8 @@ python3 -m unittest -v test_receipt_log.py
 ```
 
 No dependency installation or network access is needed for the tests. CI runs
-them on GitHub-hosted Linux and macOS runners.
+the Python suite on GitHub-hosted Linux and macOS runners. The separate
+[card tests](progress/#terminal) run locally with Node.js 22+.
 
 ## Support
 

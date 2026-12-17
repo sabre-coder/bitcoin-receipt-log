@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bRhFVyBEr7jHDScQrzSaFlUrteuJVSKQdYwMxx+Movo='; style-src 'sha256-kkuwoPi6+ZdzPer7nTY8NP5539USfte3s86sF2SpIoM='; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Create a Bitcoin goal graphic or a compact README badge. Export static SVG, PNG and Markdown without embedding an address or a transaction ID.">
+<title>Sats Progress · Bitcoin goal card and Markdown badge</title>
+<link rel="canonical" href="https://sabre-coder.github.io/sats-progress/">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:#102e35;background:#f7f6ef;--green:#005b47;--ink:#102e35;--line:#ced7d0;--sub:#485e5c}
+body{margin:0 auto;width:min(1190px,92%);font-size:16px;line-height:1.5}
+header,footer,.pre,.mark,.buttons,.downloads,.pair,.check{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{padding:22px 0 19px;border-bottom:1px solid var(--line)}
+.mark{font-size:21px;font-weight:750;letter-spacing:-.6px;gap:11px}.mark svg{color:var(--green)}
+header a{font-size:15px}
+a,button{font-weight:650;color:var(--green)}
+a{text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:#803724}
+button,input,select,textarea{font:inherit;line-height:1.3;color:var(--ink);min-width:0;max-width:100%;background:#fff;border:1px solid #91a49d;border-radius:8px;min-height:45px;padding:11px 14px}
+button,select,summary{cursor:pointer}
+button{font-weight:650;letter-spacing:-.2px;font-size:15px}
+button:disabled{cursor:default;border-color:#d3deda;color:#526363;background:#edf1ef}
+button:hover:enabled,button[aria-pressed="true"]{color:#004234;background:#dcf1e7;border-color:#006751}
+button.primary:enabled{background:var(--green);border-color:var(--green);color:white}
+button.primary:hover:enabled{background:#003d30}
+button span{margin-left:8px;font-size:19px;line-height:.9}
+:focus-visible{outline:3px solid #aa4415;outline-offset:3px}
+.lede{margin:38px 0 29px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(36px,4vw,57px);line-height:1.1;font-weight:680;letter-spacing:-.047em;text-wrap:balance}
+h1 em{margin-left:.07em;font-weight:400;color:var(--green);font-family:Georgia,serif;letter-spacing:-.041em}
+.lede p{font-size:18px;color:var(--sub);margin-top:12px;max-width:765px}
+.editor{display:grid;grid-template-columns:minmax(357px,36fr) minmax(0,64fr);column-gap:clamp(22px,3.5vw,47px);grid-template-rows:auto 1fr;align-items:start}
+.again a{display:none}.again{display:flex;align-items:baseline;gap:13px;justify-content:space-between;flex-wrap:wrap}
+.settings{grid-row:1/3}.output{min-width:0}
+.settings{border:1px solid var(--line);border-radius:16px;background:#fff;padding:23px 25px;min-width:0}
+h2{font-size:21px;letter-spacing:-.55px}
+.buttons,.downloads{justify-content:flex-start;flex-wrap:wrap;gap:8px}
+.buttons{margin:16px 0 9px}
+.buttons button{padding:9px 12px;flex:auto}
+.downloads button{padding-inline:20px;min-height:49px}
+.field{margin-top:18px}
+label{font-size:15px;font-weight:670;display:block}
+input,select,textarea{display:block;width:100%;margin-top:6px}
+input{font-variant-numeric:tabular-nums}
+input[type="date"]{font-size:15px;padding:10px 7px;color-scheme:light}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.3em}
+input[type="checkbox"]{width:20px;min-height:20px;margin:0;accent-color:var(--green);flex:none}
+small,.sub,.pre span,footer{font-size:14px;color:var(--sub);font-weight:400}
+small{display:inline-block}label small{margin-left:4px}
+#targetNote,#explain,#privacy,.sub{margin-top:6px;line-height:1.42}
+.pair>div{width:calc(50% - 5px);min-width:0}
+.rule{height:1px;margin:19px 0;background:var(--line)}
+.check{margin-top:19px;justify-content:flex-start;cursor:pointer}
+.plain{min-height:39px;padding:5px 0 0;margin-top:6px;background:none;border:none;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
+.preview{min-width:0}
+.pre{margin-bottom:14px}.pre span{font-variant-numeric:tabular-nums}
+.picture{display:grid;place-items:center;min-height:130px;aspect-ratio:1200/630;border-radius:21px;background:#e0e6df}
+.picture img{display:block;width:100%;height:auto;min-width:0}
+.picture.badge{aspect-ratio:auto;min-height:175px;padding-inline:18px}
+.badge img{max-width:450px}
+#empty{padding:10px 24px;text-align:center;color:var(--sub)}
+.notice{margin:15px 0 18px;font-size:15px;min-height:1.5em;color:#274b48}
+.notice.error{color:#952e0b;font-weight:550}
+#snippet,#support,details{margin-top:20px;border-top:1px solid var(--line);padding-top:15px}
+textarea{resize:vertical;font-family:ui-monospace,monospace;font-size:14px;word-break:break-word;line-height:1.4}
+#support{font-size:15px}
+details{font-size:15px}
+details p{margin-top:.8em;max-width:63ch;color:#334d4e}
+summary{font-weight:650;padding:3px 0}
+footer{margin-top:30px;padding:20px 0 27px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:970px){.editor{grid-template-columns:minmax(334px,40fr) minmax(0,60fr);column-gap:24px}.settings{padding:19px}.buttons button{padding-inline:9px}.pair{flex-wrap:wrap}.downloads button{padding-inline:13px}.picture{border-radius:13px}label small{font-size:13px}input[type="date"]{font-size:14px}}
+@media(max-width:787px){body{max-width:650px;width:92%}.editor{display:flex;flex-direction:column;gap:24px}.settings,.preview,.output{width:100%}.preview{order:-1}h1 em{display:block;margin-left:0}.again a{display:block;font-size:14px}.notice{margin-top:0}.pre{margin-bottom:9px}.picture{border-radius:2.8%/5.4%}.settings{padding:19px 21px}.lede{margin:27px 0 23px}.lede p{font-size:16px}.buttons{margin-top:11px}.field{margin-top:14px}.check{margin-top:15px}.rule{margin:16px 0}input[type="date"]{font-size:16px}header{padding-block:16px}header a{font-size:14px}footer{font-size:13px}}
+@media(max-width:460px){.mark{font-size:18px;gap:8px}.mark svg{width:24px;height:24px}h1{font-size:34px}header a{font-size:13px}.settings{padding:16px}.buttons{gap:5px}.buttons button{font-size:14px;padding-inline:7px}.downloads{display:grid;grid-template-columns:1fr 1fr}.downloads button:last-child{grid-column:1/-1}.sub,small{font-size:13px}.pair:not(.choices)>div{width:100%}.pair:not(.choices){gap:0}.picture{border-radius:2.8%/5.4%}.again a,.again button{font-size:14px}}
+@media(max-width:350px){.mark{font-size:16px}.mark svg{display:none}.settings{padding:14px}.pre span{font-size:13px}.downloads button{padding-inline:8px}.buttons button{font-size:13px}.lede p{font-size:15px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px solid SelectedItem}}
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="1" y="19" width="5" height="12" rx="2"/><rect x="9" y="13" width="5" height="18" rx="2"/><rect x="17" y="7" width="5" height="24" rx="2"/><rect x="25" y="1" width="5" height="30" rx="2"/></svg>Sats Progress</div>
+  <a href="https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress" target="_blank" rel="noopener noreferrer">Source &amp; guide <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<noscript>Open the source guide for instructions. This editor needs JavaScript.</noscript>
+<div class="lede">
+ <h1>Share a goal. <em>Keep the log private.</em></h1>
+ <p>Create a Bitcoin progress card for a project update or a compact badge for a README. Export a static image with no address or transaction links.</p>
+</div>
+<div class="editor">
+ <section class="settings" aria-labelledby="controls">
+  <h2 id="controls">Set the numbers</h2>
+  <div class="buttons">
+   <button id="example" type="button" aria-pressed="true">Example</button>
+   <button id="manual" type="button" aria-pressed="false">Enter total</button>
+
+  </div>
+  <p id="source" class="sub"></p>
+  <div class="field" id="amount" hidden><label for="total">Total logged <small>sats</small></label><input id="total" type="text" inputmode="numeric" placeholder="0" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="target">Goal <small>sats</small></label><input id="target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="30000" aria-describedby="targetNote">
+  <small id="targetNote">Use whole sats. One BTC is 100,000,000 sats.</small></div>
+  <div class="pair">
+   <div class="field"><label for="from">From <small>optional</small></label><input type="date" id="from" min="2009-01-03" max="9999-12-31" autocomplete="off"></div>
+   <div class="field"><label for="through">Through <small>UTC</small></label><input type="date" id="through" min="2009-01-03" max="9999-12-31" required autocomplete="off"></div>
+  </div>
+  <p class="sub" id="explain">Dates include both days, in UTC.</p>
+  <div class="rule"></div>
+  <div class="pair choices">
+    <div><label for="format">Layout</label><select id="format"><option value="card">Card</option><option value="badge">Badge</option></select></div>
+    <div><label for="theme">Colour</label><select id="theme"><option value="night">Night</option><option value="day">Day</option></select></div>
+  </div>
+  <label class="check"><input id="private" type="checkbox"> Show percentage only</label>
+  <p class="sub" id="privacy">The full card includes the goal, total and chosen dates.</p>
+  <div class="again"><button id="reset" type="button" class="plain">Clear and reset</button><a href="#view">See preview ↑</a></div>
+ </section>
+ <section class="preview" aria-labelledby="view">
+   <div class="pre"><h2 id="view" tabindex="-1">Preview</h2><span id="size"></span></div>
+   <div class="picture" id="picture"><img id="image" alt=""><p id="empty" hidden>Complete your inputs to see the preview.</p></div>
+ </section>
+ <section class="output" aria-label="Save or copy">
+   <p class="notice" role="status" id="feedback"></p>
+   <div class="downloads">
+     <button id="svg" type="button" class="primary">Save SVG <span aria-hidden="true">↓</span></button>
+     <button id="png" type="button">Save PNG <span aria-hidden="true">↓</span></button>
+     <button id="copy" type="button">Copy Markdown</button>
+   </div>
+   <div id="snippet" hidden>
+    <label for="embed">Markdown for the last file type</label>
+    <textarea rows="3" id="embed" readonly spellcheck="false"></textarea>
+    <p class="sub">Save the image beside your README. Rename it to match the filename above if needed. The link is local.</p>
+   </div>
+
+   <details><summary>What does the graphic show?</summary>
+    <p>The example has six fictional entries. Five fall in January and February. The March entry adds 1,500 sats if you extend the end date.</p>
+    <p>The total is the sum of logged incoming receipts. Spending does not reduce it. A payment from your own wallet or change can still appear. Review the log for duplicate sources and chain changes before sharing.</p>
+    <p>Percentages round down to a tenth and stop at 100%. The image captures one moment. Anyone can create one. It cannot prove a payment, identify donors or certify profit.</p>
+    <p>Dates apply to block times in UTC. Manual mode uses your total as entered. Dates there are captions only. Check the exported graphic before sharing. Changing the image later requires a new export.</p>
+   </details>
+   <details><summary>Can I use my own receipt log?</summary><p><a target="_blank" rel="noopener noreferrer" href="https://github.com/sabre-coder/bitcoin-receipt-log/releases/tag/progress-v1.0.0">Get the free offline editor ↗</a> to read a RECEIPTS.md file from Bitcoin Receipt Log. The web demo only uses the example or your manual total.</p><p>Keep your wallet files, addresses, private keys and recovery words away from this tool. The exported picture is public if you post it. Your dates and the amounts you choose to show may reveal information.</p></details>
+ </section>
+</div>
+</main>
+<footer><span>Bitcoin Receipt Log · Free and open source · Built with AI assistance</span><span>No account, wallet connection or analytics</span></footer>
+<script>'use strict';
+/* MIT License
+
+Copyright (c) 2026 sabre-coder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+// SPDX-License-Identifier: MIT
+// Convert a strict Receipt Log to day totals. No address or ID is returned.
+const limit = 2 * 1024 * 1024;
+const maxRows = 5000;
+const maxSats = 9999999999999999n;
+const start = '<!-- received-funds:start -->', end = '<!-- received-funds:end -->';
+const entry = /^- (\d{4}-\d\d-\d\d) (\d\d:\d\d:\d\d) UTC \(block time\): \*\*([1-9]\d{0,2}(?:,\d{3}){0,5}) sats \((\d{1,8}\.\d{8}) BTC\)\*\*; \[transaction\]\(https:\/\/mempool\.space\/tx\/([a-f0-9]{64})\)\. <!-- bitcoin-receipt:([a-f0-9]{64}) -->$/;
+const fail = m => {throw new Error(m)};
+function day(text,label='date'){
+  const msg='Choose a real '+label+' from 3 Jan 2009 to 31 Dec 9999.';
+  if(typeof text!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(text)||text<'2009-01-03')fail(msg);
+  const t=Date.parse(text+'T00:00:00Z');
+  if(!Number.isFinite(t)||new Date(t).toISOString().slice(0,10)!==text)fail(msg);
+  return text;
+}
+function integer(s,goal=false){
+  const msg=goal?'Enter a goal of at least 1 sat, using up to 16 digits.':
+    'Enter the logged total in whole sats, using 0 to 9,999,999,999,999,999.';
+  if(typeof s!=='string'||!/^(?:0|[1-9]\d{0,15}|[1-9]\d{0,2}(?:,\d{3}){1,5})$/.test(s))fail(msg);
+  const n=BigInt(s.replaceAll(',',''));
+  if(n>maxSats||(goal&&n===0n))fail(msg);
+  return n;
+}
+const comma = n => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function parseLog(text){
+  if(typeof text!=='string'||text.length>limit||new TextEncoder().encode(text).length>limit)
+    fail('Choose a RECEIPTS.md log up to 2 MiB.');
+  if(/[\0\uFFFD]/.test(text))fail('Use the original UTF-8 Markdown receipt log.');
+  const clean=text.replace(/^\uFEFF/,'').replace(/\r\n/g,'\n');
+  const marker='Use one complete marked receipt block in RECEIPTS.md.';
+  if(clean.split(start).length!==2||clean.split(end).length!==2)fail(marker);
+  const lines=clean.split('\n');
+  const i=lines.indexOf(start),j=lines.indexOf(end);
+  if(i<0||j<=i)fail(marker);
+  const dates=new Map(),ids=new Set();
+  for(let k=i+1;k<j;k++){
+    const line=lines[k];
+    if(!line.trim())continue;
+    if(ids.size>=maxRows)fail('Use a log with at most 5,000 entries.');
+    const bad='Check the original entry on line '+(k+1)+'.';
+    const r=entry.exec(line);
+    if(!r||r[5]!==r[6]||!/^(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d$/.test(r[2]))fail(bad);
+    const stamp=day(r[1],'receipt date');
+    const n=integer(r[3]);
+    const exact=n/100000000n+'.'+String(n%100000000n).padStart(8,'0');
+    if(exact!==r[4]||comma(n)!==r[3])fail(bad);
+    if(ids.has(r[5]))fail('Duplicate transaction on line '+(k+1)+'. Check the original log.');
+    ids.add(r[5]);
+    const total=dates.get(stamp)??{sats:0n,count:0};
+    dates.set(stamp,{sats:total.sats+n,count:total.count+1});
+  }
+  return dates;
+}
+function summarise({dates,entered,from='',through,target}){
+  day(through,'through date');
+  if(from&&day(from,'start date')>through)fail('Move the start date before or onto the through date.');
+  const goal=integer(target,true);
+  let total=0n,selected=0,rows=0;
+  if(dates instanceof Map){
+    for(const [date,{sats,count}] of dates){
+      rows+=count;
+      if((!from||date>=from)&&date<=through){
+        total+=sats;
+        selected+=count;
+      }
+    }
+    if(total>maxSats)fail('Use a shorter reporting window. This total exceeds 16 digits.');
+  }else total=integer(entered);
+  const left=goal>total?goal-total:0n;
+  const tenths=Number(total>=goal?1000n:total*1000n/goal);
+  const percent=tenths===0&&total>0n?'<0.1%':tenths%10===0?tenths/10+'%':(tenths/10).toFixed(1)+'%';
+  return {from,through,goal,total,left,rows,selected,tenths,percent};
+}
+
+// SPDX-License-Identifier: MIT
+
+
+const schemes = {
+  night:{bg:'#0e2939',tint:'#163949',text:'#fbfaf1',accent:'#ffc783',soft:'#c0d6dc',line:'#385967',fill:'#75dfbd'},
+  day:{bg:'#fff8e9',tint:'#f3ebd8',text:'#123c41',accent:'#a34120',soft:'#365e61',line:'#c5d2c9',fill:'#006958'}
+};
+const month = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+function dateText(s){
+  const [y,m,d]=s.split('-').map(Number);
+  return d+' '+month[m-1]+' '+y;
+}
+const escapeXML=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const unit=n=>comma(n)+' '+(n===1n?'sat':'sats');
+
+function makeCard(input,{theme='night',badge=false,privateTotal=false,sample=false}={}){
+  if(!['night','day'].includes(theme))throw new Error('Choose day or night.');
+  const info=summarise(input);
+  const {from,through,goal,total,left,percent,tenths}=info;
+  const pal=schemes[theme];
+  const mode=sample?'Example':input.dates instanceof Map?'Receipt log':'Manual total';
+  const range=(from?dateText(from)+' – ':'Through ')+dateText(through)+' UTC';
+  const compact=privateTotal||badge;
+  const quantity=compact?'':unit(total)+' logged toward '+unit(goal)+'. ';
+  const detail=left===0n?'Goal reached':compact?'To target':unit(left)+' to go';
+  const alt=mode+'. '+(badge?'Bitcoin goal at '+percent+'.':
+    quantity+percent+' of the Bitcoin goal. '+range+'.');
+  const name=badge?'sats-badge':'sats-progress';
+  const [width,height]=badge?[450,64]:[1200,630];
+  const parts=['<svg xmlns="http://www.w3.org/2000/svg" role="img" width="'+width+'" height="'+height+'" viewBox="0 0 '+width+' '+height+'">',
+    '<title>'+escapeXML(alt)+'</title>'];
+  function rect(x,y,w,h,r,color){
+    parts.push('<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+color+'"/>');
+  }
+  function label(x,y,text,size,color,weight=500,anchor='start',spacing=0){
+    parts.push('<text x="'+x+'" y="'+y+'" font-size="'+size+'" font-weight="'+weight+'" text-anchor="'+anchor+'" letter-spacing="'+spacing+'" font-family="Arial, Helvetica, sans-serif" fill="'+color+'">'+escapeXML(text)+'</text>');
+  }
+  function bars(x,y,w,h,count,gap){
+    const stride=(w+gap)/count;
+    for(let i=0;i<count;i++){
+      const pos=+(x+stride*i).toFixed(3),slot=+(stride-gap).toFixed(3);
+      rect(pos,y,slot,h,Math.min(4,slot/3),pal.line);
+      const ratio=Math.max(0,Math.min(1,tenths*count/1000-i));
+      if(ratio>0)rect(pos,y,+(slot*ratio).toFixed(3),h,Math.min(4,slot*ratio/3),pal.fill);
+    }
+  }
+  rect(0,0,width,height,badge?14:36,pal.bg);
+  if(badge){
+    label(21,39,sample?'EXAMPLE':'SATS',17,pal.soft,700,'start',1);
+    bars(125,20,191,24,20,3);
+    label(427,40,percent,23,pal.text,700,'end');
+  }else{
+    for(let i=0;i<4;i++)rect(64+i*14,75-i*8,9,18+i*8,4,pal.accent);
+    label(144,86,'BITCOIN  /  '+mode.toUpperCase(),24,pal.soft,700,'start',2);
+    // A fixed motif. Its shape never encodes receipts, dates or balances.
+    for(let i=0;i<5;i++){
+      const r=46+13*i;
+      parts.push('<path d="M '+(1070-r)+' 118 a '+r+' '+r+' 0 0 1 '+(2*r)+' 0" fill="none" stroke="'+(i===2?pal.accent:pal.line)+'" stroke-width="5"/>');
+    }
+    if(compact){
+      label(60,285,percent,160,pal.text,700,'start',-5);
+      label(1136,280,'of goal',48,pal.soft,500,'end');
+    }else{
+      const amount=comma(total),digits=amount.length;
+      const size=digits>17?55:digits>13?69:digits>10?83:digits>8?99:120;
+      label(60,270,amount,size,pal.text,700,'start',-1);
+      label(66,325,total===1n?'sat logged':'sats logged',30,pal.soft,500);
+      label(1136,266,percent,70,pal.accent,700,'end',-2);
+      label(1136,325,'of '+unit(goal),30,pal.soft,500,'end');
+    }
+    bars(66,378,1068,50,50,6);
+    label(66,492,compact?'Progress snapshot':'Logged receipts',26,pal.soft,600);
+    label(1136,492,detail,29,pal.fill,700,'end');
+    rect(66,531,1068,2,0,pal.line);
+    label(66,586,range,24,pal.soft);
+    label(1136,586,'SATS PROGRESS',21,pal.soft,700,'end',2);
+  }
+  parts.push('</svg>');
+  const svg=parts.join('\n')+'\n';
+  const markdown=ext=>{
+    if(!['svg','png'].includes(ext))throw new Error('Choose SVG or PNG.');
+    return '!['+alt.replaceAll('<','&lt;')+'](./'+name+'.'+ext+')';
+  };
+  return {svg,name,width,height,alt,markdown,info};
+}
+
+const offline=false;
+const sampleText="# Fictional Bitcoin receipts\n\nThe six entries below are invented for testing. These are dummy identifiers.\n\n\u003c!-- received-funds:start -->\n- 2026-01-05 13:44:00 UTC (block time): **4,860 sats (0.00004860 BTC)**; [transaction](https://mempool.space/tx/1111111111111111111111111111111111111111111111111111111111111111). \u003c!-- bitcoin-receipt:1111111111111111111111111111111111111111111111111111111111111111 -->\n- 2026-01-08 13:44:00 UTC (block time): **7,260 sats (0.00007260 BTC)**; [transaction](https://mempool.space/tx/2222222222222222222222222222222222222222222222222222222222222222). \u003c!-- bitcoin-receipt:2222222222222222222222222222222222222222222222222222222222222222 -->\n- 2026-01-28 13:44:00 UTC (block time): **1,450 sats (0.00001450 BTC)**; [transaction](https://mempool.space/tx/3333333333333333333333333333333333333333333333333333333333333333). \u003c!-- bitcoin-receipt:3333333333333333333333333333333333333333333333333333333333333333 -->\n- 2026-02-02 13:44:00 UTC (block time): **5,200 sats (0.00005200 BTC)**; [transaction](https://mempool.space/tx/4444444444444444444444444444444444444444444444444444444444444444). \u003c!-- bitcoin-receipt:4444444444444444444444444444444444444444444444444444444444444444 -->\n- 2026-02-13 13:44:00 UTC (block time): **4,300 sats (0.00004300 BTC)**; [transaction](https://mempool.space/tx/5555555555555555555555555555555555555555555555555555555555555555). \u003c!-- bitcoin-receipt:5555555555555555555555555555555555555555555555555555555555555555 -->\n- 2026-03-01 13:44:00 UTC (block time): **1,500 sats (0.00001500 BTC)**; [transaction](https://mempool.space/tx/6666666666666666666666666666666666666666666666666666666666666666). \u003c!-- bitcoin-receipt:6666666666666666666666666666666666666666666666666666666666666666 -->\n\u003c!-- received-funds:end -->\n";
+// The web build never offers a file picker. The offline version reads local logs only.
+const el=id=>document.getElementById(id);
+const here=location.protocol==='file:';
+const local=offline&&here;
+const today=()=>new Date().toISOString().slice(0,10);
+let mode='example',dates,working=false,request=0,rev=0,current,ext='svg';
+const feedback=(message,error=false)=>{
+  el('feedback').textContent=message;
+  el('feedback').classList.toggle('error',error);
+};
+function resetOutput(){
+  rev++;
+  current=null;
+  el('image').hidden=true;
+  el('image').removeAttribute('src');
+  el('image').alt='';
+  el('empty').hidden=false;
+  el('size').textContent='';
+  el('embed').value='';
+  el('snippet').hidden=true;
+  for(const id of ['svg','png','copy'])el(id).disabled=true;
+  if(el('support'))el('support').hidden=true;
+}
+function update(){
+  resetOutput();
+  const badge=el('format').value==='badge';
+  const privateTotal=el('private').checked;
+  const options={sample:mode==='example'||mode==='sample-file',badge,privateTotal,theme:el('theme').value};
+  el('private').disabled=badge;
+  el('private').closest('label').hidden=badge;
+  el('privacy').textContent=badge?'The badge shows only the percentage and a short label.':
+    privateTotal?'The card shows the percentage and date range. The amounts stay out of both exports.':
+    'The full card includes the goal, total and chosen dates.';
+  el('picture').classList.toggle('badge',badge);
+  if(working)return feedback('Reading the log on this device…');
+  if(mode==='error')return feedback('Choose a valid file, enter your total or return to the example.',true);
+  el('explain').textContent=mode==='manual'?'Dates label the image. Enter the total for that window.':
+    'Dates include both days, in UTC. Leave From empty to include all earlier entries.';
+  try{
+    if(el('from').validity.badInput)throw Error('Enter a complete start date or clear it.');
+    const input={dates,entered:el('total').value.trim(),target:el('target').value.trim(),
+      from:el('from').value,through:el('through').value};
+    const result=makeCard(input,options);
+    current=result;
+    el('image').alt=result.alt;
+    el('image').src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(result.svg);
+    el('empty').hidden=true;
+    el('image').hidden=false;
+    el('size').textContent=result.width+' × '+result.height+' px';
+    for(const id of ['svg','png','copy'])el(id).disabled=false;
+    const r=result.info;
+    let status=dates?r.selected+' of '+r.rows+' entries in range. ':'Manual total. ';
+    if(!badge&&!privateTotal)status+=comma(r.total)+' of '+comma(r.goal)+' sats. ';
+    status+=r.percent+' of goal.';
+    if(dates&&r.selected===0)status+=' No entries on these dates.';
+    feedback(status);
+  }catch(error){feedback(error.message,true)}
+}
+function source(kind){
+  mode=kind;
+  el('example').setAttribute('aria-pressed',String(kind==='example'));
+  el('manual').setAttribute('aria-pressed',String(kind==='manual'));
+  el('amount').hidden=kind!=='manual';
+  el('total').value='';
+  el('source').textContent={
+    'example':'Six fictional entries. Try moving the end date to 1 March 2026.',
+    'sample-file':'Fictional log loaded from this device.',
+    'manual':'Enter one public total. Keep your log and address private.',
+    'file':'Receipt log loaded locally. No file name or transaction details appear on the image.',
+    'error':'No log loaded. Previous results cleared.'
+  }[kind];
+}
+function choose(kind,reset=false){
+  request++;
+  working=false;
+  dates=kind==='example'?parseLog(sampleText):undefined;
+  source(kind);
+  el('from').value=kind==='example'?'2026-01-01':'';
+  el('through').value=kind==='example'?'2026-02-28':today();
+  el('target').value=kind==='example'?'30000':'';
+  ext='svg';
+  if(reset){el('format').value='card';el('theme').value='night';el('private').checked=false;}
+  update();
+  if(kind==='manual'){
+    feedback('Add the total and goal in whole sats.');
+    el('total').focus();
+  }
+}
+for(const id of ['example','manual'])el(id).addEventListener('click',()=>choose(id));
+el('reset').addEventListener('click',()=>{choose('example',true);el('example').focus()});
+for(const id of ['target','total','from','through','format','theme','private']){
+  el(id).addEventListener('input',update);
+  el(id).addEventListener('change',update);
+}
+function showSnippet(){
+  el('snippet').hidden=false;
+  el('embed').value=current.markdown(ext);
+}
+async function save(type){
+  if(!current)return;
+  const card=current,ticket=rev;
+  try{
+    let blob=new Blob([card.svg],{type:'image/svg+xml;charset=utf-8'});
+    if(type==='png'){
+      const img=new Image();
+      img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(card.svg);
+      await img.decode();
+      if(ticket!==rev)return;
+      const canvas=document.createElement('canvas');
+      canvas.width=card.width;canvas.height=card.height;
+      canvas.getContext('2d').drawImage(img,0,0,card.width,card.height);
+      blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+      if(!blob)throw Error();
+    }
+    if(ticket!==rev)return;
+    const a=document.createElement('a');
+    const url=URL.createObjectURL(blob);
+    a.href=url;a.download=card.name+'.'+type;
+    document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+    ext=type;
+    showSnippet();
+    feedback('Download started for '+card.name+'.'+type+'. Check the file before sharing.');
+    if(local&&['file','manual'].includes(mode))el('support').hidden=false;
+  }catch{
+    if(ticket===rev)feedback('This browser could not export the image. Try saving SVG.',true);
+  }
+}
+for(const type of ['svg','png'])el(type).addEventListener('click',()=>save(type));
+el('copy').addEventListener('click',async()=>{
+  if(!current)return;
+  const ticket=rev;
+  showSnippet();
+  const snippet=el('embed').value;
+  try{
+    await navigator.clipboard.writeText(snippet);
+    if(ticket===rev)feedback('Markdown copied. Save the matching '+ext.toUpperCase()+' file beside it.');
+  }catch{
+    if(ticket!==rev)return;
+    el('embed').focus();el('embed').select();
+    feedback('Select and copy the Markdown below. Save the matching image separately.');
+  }
+});
+choose('example',true);
+</script>
+</body>
+</html>

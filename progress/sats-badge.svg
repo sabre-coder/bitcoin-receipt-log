@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="450" height="64" viewBox="0 0 450 64">
+<title>Example. Bitcoin goal at 76.9%.</title>
+<rect x="0" y="0" width="450" height="64" rx="14" fill="#0e2939"/>
+<text x="21" y="39" font-size="17" font-weight="700" text-anchor="start" letter-spacing="1" font-family="Arial, Helvetica, sans-serif" fill="#c0d6dc">EXAMPLE</text>
+<rect x="125" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="125" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="134.7" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="134.7" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="144.4" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="144.4" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="154.1" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="154.1" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="163.8" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="163.8" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="173.5" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="173.5" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="183.2" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="183.2" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="192.9" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="192.9" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="202.6" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="202.6" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="212.3" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="212.3" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="222" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="222" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="231.7" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="231.7" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="241.4" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="241.4" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="251.1" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="251.1" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="260.8" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="260.8" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#75dfbd"/>
+<rect x="270.5" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="270.5" y="20" width="2.546" height="24" rx="0.8486666666666683" fill="#75dfbd"/>
+<rect x="280.2" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="289.9" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="299.6" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<rect x="309.3" y="20" width="6.7" height="24" rx="2.2333333333333334" fill="#385967"/>
+<text x="427" y="40" font-size="23" font-weight="700" text-anchor="end" letter-spacing="0" font-family="Arial, Helvetica, sans-serif" fill="#fbfaf1">76.9%</text>
+</svg>

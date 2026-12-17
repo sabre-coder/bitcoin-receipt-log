@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@JS@@'; style-src 'sha256-@@CSS@@'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Create a Bitcoin goal graphic or a compact README badge. Export static SVG, PNG and Markdown without embedding an address or a transaction ID.">
+<title>Sats Progress · Bitcoin goal card and Markdown badge</title>
+@@LINK@@
+<link rel="icon" href="data:,">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header>
+  <div class="mark"><svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><rect x="1" y="19" width="5" height="12" rx="2"/><rect x="9" y="13" width="5" height="18" rx="2"/><rect x="17" y="7" width="5" height="24" rx="2"/><rect x="25" y="1" width="5" height="30" rx="2"/></svg>Sats Progress</div>
+  <a href="https://github.com/sabre-coder/bitcoin-receipt-log/tree/main/progress" target="_blank" rel="noopener noreferrer">Source &amp; guide <span aria-hidden="true">↗</span></a>
+</header>
+<main>
+<noscript>Open the source guide for instructions. This editor needs JavaScript.</noscript>
+<div class="lede">
+ <h1>Share a goal. <em>Keep the log private.</em></h1>
+ <p>Create a Bitcoin progress card for a project update or a compact badge for a README. Export a static image with no address or transaction links.</p>
+</div>
+<div class="editor">
+ <section class="settings" aria-labelledby="controls">
+  <h2 id="controls">Set the numbers</h2>
+  <div class="buttons">
+   <button id="example" type="button" aria-pressed="true">Example</button>
+   <button id="manual" type="button" aria-pressed="false">Enter total</button>
+   @@IMPORT@@
+  </div>
+  <p id="source" class="sub"></p>
+  <div class="field" id="amount" hidden><label for="total">Total logged <small>sats</small></label><input id="total" type="text" inputmode="numeric" placeholder="0" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label for="target">Goal <small>sats</small></label><input id="target" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" value="30000" aria-describedby="targetNote">
+  <small id="targetNote">Use whole sats. One BTC is 100,000,000 sats.</small></div>
+  <div class="pair">
+   <div class="field"><label for="from">From <small>optional</small></label><input type="date" id="from" min="2009-01-03" max="9999-12-31" autocomplete="off"></div>
+   <div class="field"><label for="through">Through <small>UTC</small></label><input type="date" id="through" min="2009-01-03" max="9999-12-31" required autocomplete="off"></div>
+  </div>
+  <p class="sub" id="explain">Dates include both days, in UTC.</p>
+  <div class="rule"></div>
+  <div class="pair choices">
+    <div><label for="format">Layout</label><select id="format"><option value="card">Card</option><option value="badge">Badge</option></select></div>
+    <div><label for="theme">Colour</label><select id="theme"><option value="night">Night</option><option value="day">Day</option></select></div>
+  </div>
+  <label class="check"><input id="private" type="checkbox"> Show percentage only</label>
+  <p class="sub" id="privacy">The full card includes the goal, total and chosen dates.</p>
+  <div class="again"><button id="reset" type="button" class="plain">Clear and reset</button><a href="#view">See preview ↑</a></div>
+ </section>
+ <section class="preview" aria-labelledby="view">
+   <div class="pre"><h2 id="view" tabindex="-1">Preview</h2><span id="size"></span></div>
+   <div class="picture" id="picture"><img id="image" alt=""><p id="empty" hidden>Complete your inputs to see the preview.</p></div>
+ </section>
+ <section class="output" aria-label="Save or copy">
+   <p class="notice" role="status" id="feedback"></p>
+   <div class="downloads">
+     <button id="svg" type="button" class="primary">Save SVG <span aria-hidden="true">↓</span></button>
+     <button id="png" type="button">Save PNG <span aria-hidden="true">↓</span></button>
+     <button id="copy" type="button">Copy Markdown</button>
+   </div>
+   <div id="snippet" hidden>
+    <label for="embed">Markdown for the last file type</label>
+    <textarea rows="3" id="embed" readonly spellcheck="false"></textarea>
+    <p class="sub">Save the image beside your README. Rename it to match the filename above if needed. The link is local.</p>
+   </div>
+   @@SUPPORT@@
+   <details><summary>What does the graphic show?</summary>
+    <p>The example has six fictional entries. Five fall in January and February. The March entry adds 1,500 sats if you extend the end date.</p>
+    <p>The total is the sum of logged incoming receipts. Spending does not reduce it. A payment from your own wallet or change can still appear. Review the log for duplicate sources and chain changes before sharing.</p>
+    <p>Percentages round down to a tenth and stop at 100%. The image captures one moment. Anyone can create one. It cannot prove a payment, identify donors or certify profit.</p>
+    <p>Dates apply to block times in UTC. Manual mode uses your total as entered. Dates there are captions only. Check the exported graphic before sharing. Changing the image later requires a new export.</p>
+   </details>
+   @@HELP@@
+ </section>
+</div>
+</main>
+<footer><span>Bitcoin Receipt Log · Free and open source · Built with AI assistance</span><span>No account, wallet connection or analytics</span></footer>
+<script>@@SCRIPT@@</script>
+</body>
+</html>
