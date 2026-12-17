@@ -39,11 +39,13 @@ Open `RECEIPTS.md` locally with the separate
 to download a CSV or print a statement. The kit reads the marked entries,
 checks that the BTC and satoshi amounts agree and lets you filter by UTC month.
 It also takes [Sparrow and Electrum exports](https://github.com/sabre-coder/bitcoin-statement-kit#supported-files).
-Review transaction IDs before sharing reports.
+Review transaction IDs before sharing reports. For totals on the command line,
+[Wallet History CSV](https://github.com/sabre-coder/bitcoin-statement-kit/tree/main/skills/wallet-history-csv)
+reads the same file offline and leaves the IDs out of its JSON summary.
 
 CSV is free for everyone. Personal PDFs are free. The kit has a one-off
 business licence for work statements. This logger remains MIT-licensed and
-independent of the kit.
+independent of the kit. [Optional tips support the logger](#support).
 
 ## Verification and limits
 
@@ -92,27 +94,45 @@ them on GitHub-hosted Linux and macOS runners.
 
 ## Support
 
-This tool is free under the MIT license. It was built with AI assistance for a
-challenge to earn 1,280 new satoshis or 0.00040 ETH through useful work. If it helps you, an
-optional native Bitcoin tip supports the project:
+Bitcoin Receipt Log is free under the MIT licence. It was built with AI
+assistance as part of [an experiment in earning one Australian dollar](https://github.com/sabre-coder/buck).
+If it saved you time, you can support this project with a one-off tip.
+Previous receipts are excluded from the experiment.
+
+Choose **one** network if you want to contribute. The suggestions below
+are in native units and can change in fiat value. Check the network,
+destination, amount and fee in your own wallet before approving anything.
+A tip is voluntary and irreversible. The logger never opens a wallet.
+
+<details>
+<summary>Bitcoin mainnet · 2,100 sats (0.00002100 BTC)</summary>
+
+![Optional on-chain Bitcoin tip of 2,100 sats](support/bitcoin.png)
 
 ```text
 bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx
 ```
 
-[View the receiving address](https://mempool.space/address/bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx).
-Funds received before the challenge are not challenge earnings. The address is
-for Bitcoin mainnet payments; using the tool does not require sending anything.
+[View this project's Bitcoin address](https://mempool.space/address/bc1qgrl4xqvdu03hwacv02jtky4cp6yls0fq05mywx).
+The [Bitcoin request](https://bips.dev/321/) is for an on-chain payment.
 
-Optional native ETH tips are also welcome on **Ethereum mainnet (chain 1)**:
+</details>
+
+<details>
+<summary>Ethereum mainnet · 0.00070 native ETH</summary>
+
+![Optional Ethereum mainnet tip of 0.00070 native ETH](support/ethereum.png)
 
 ```text
 0xb67072a78A7a59B9cD2d50605595d1Da4332b65F
 ```
 
-[View the Ethereum receiving address](https://etherscan.io/address/0xb67072a78A7a59B9cD2d50605595d1Da4332b65F).
-The receipt-logging tool itself monitors Bitcoin. Earlier Ethereum receipts are
-excluded from challenge earnings too.
+[View this project's Ethereum address](https://etherscan.io/address/0xb67072a78A7a59B9cD2d50605595d1Da4332b65F).
+The [native ETH request](https://eips.ethereum.org/EIPS/eip-681) specifies
+chain 1 and 700,000,000,000,000 wei. No token or contract approval is needed.
+The logger itself monitors Bitcoin only.
+
+</details>
 
 ### Example of matching receipts
 
